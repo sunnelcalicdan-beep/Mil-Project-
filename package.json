@@ -1,0 +1,17 @@
+{
+  "name": "project-file-hub",
+  "version": "1.0.0",
+  "description": "Public MIL Project Game Development File Hub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3"
+  }
+}
