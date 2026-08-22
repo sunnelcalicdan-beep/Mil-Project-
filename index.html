@@ -1,0 +1,3954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070711">
+<meta name="description" content="PROJECT FILE HUB — MIL Project Game Development">
+<title>PROJECT FILE HUB • MIL Project</title>
+
+<style>
+/* =========================================================
+   CONFIGURATION / GLOBAL
+========================================================= */
+
+:root {
+    --bg: #05050d;
+    --bg2: #09091a;
+    --panel: rgba(15, 16, 34, 0.72);
+    --panel-solid: #111225;
+    --panel-light: rgba(28, 29, 56, 0.78);
+    --border: rgba(155, 108, 255, 0.25);
+    --border-bright: rgba(77, 231, 255, 0.5);
+    --purple: #9b6cff;
+    --violet: #c16cff;
+    --blue: #4ca7ff;
+    --cyan: #4de7ff;
+    --green: #53e0a4;
+    --yellow: #ffd166;
+    --red: #ff5d83;
+    --text: #f7f5ff;
+    --muted: #a6a4bd;
+    --muted2: #77758e;
+    --shadow: 0 25px 80px rgba(0,0,0,.48);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --max: 1250px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(117, 70, 255, .08), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(0, 196, 255, .07), transparent 28%),
+        var(--bg);
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    overflow-x: hidden;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+}
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.blob {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .14;
+    animation: blobFloat 18s ease-in-out infinite alternate;
+}
+
+.blob.one {
+    background: #713cff;
+    left: -180px;
+    top: -150px;
+}
+
+.blob.two {
+    background: #008cff;
+    right: -180px;
+    top: 22%;
+    animation-delay: -6s;
+}
+
+.blob.three {
+    background: #c43dff;
+    left: 35%;
+    bottom: -250px;
+    animation-delay: -12s;
+}
+
+#particleCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes blobFloat {
+    from {
+        transform: translate3d(0,0,0) scale(1);
+    }
+    to {
+        transform: translate3d(80px,45px,0) scale(1.15);
+    }
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 76px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    background: rgba(5,5,13,.67);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.nav {
+    max-width: var(--max);
+    height: 100%;
+    margin: auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background:
+        linear-gradient(135deg, rgba(155,108,255,.95), rgba(77,231,255,.85));
+    box-shadow:
+        0 0 30px rgba(155,108,255,.28),
+        inset 0 0 15px rgba(255,255,255,.2);
+    color: #070711;
+    font-weight: 1000;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    padding: 9px 12px;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: white;
+    background: rgba(255,255,255,.06);
+}
+
+.menu-button {
+    display: none;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.04);
+    border-radius: 11px;
+    width: 42px;
+    height: 42px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 11px 17px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    color: white;
+    border-color: rgba(155,108,255,.55);
+    background:
+        linear-gradient(135deg, rgba(155,108,255,.95), rgba(76,167,255,.85));
+    box-shadow: 0 12px 35px rgba(116,73,255,.25);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 16px 45px rgba(116,73,255,.4);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,.055);
+    border-color: rgba(255,255,255,.1);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,.09);
+}
+
+.btn-danger {
+    background: rgba(255,93,131,.08);
+    border-color: rgba(255,93,131,.28);
+    color: #ff9eb5;
+}
+
+.btn-small {
+    padding: 8px 11px;
+    min-height: 38px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.container {
+    width: min(var(--max), calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .16em;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+.section-title {
+    margin: 10px 0 8px;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    max-width: 700px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 680px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 0 70px;
+}
+
+.hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 11px;
+    border: 1px solid rgba(77,231,255,.18);
+    border-radius: 999px;
+    background: rgba(77,231,255,.04);
+    color: #b7f8ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .35; transform: scale(.75); }
+}
+
+.hero h1 {
+    margin: 20px 0 20px;
+    font-size: clamp(58px, 8vw, 105px);
+    line-height: .88;
+    letter-spacing: -.065em;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg,
+        #ffffff 0%,
+        #b998ff 32%,
+        #6eb9ff 63%,
+        #67f0ff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 250% auto;
+    animation: gradientMove 7s linear infinite;
+}
+
+@keyframes gradientMove {
+    to {
+        background-position: 250% center;
+    }
+}
+
+.hero-description {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* =========================================================
+   HERO ORB
+========================================================= */
+
+.hero-art {
+    min-height: 450px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.orb-stage {
+    position: relative;
+    width: min(410px, 82vw);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+}
+
+.orb {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, white 0 2%, #8df4ff 7%, #7b55ff 28%, #23154f 65%, transparent 70%);
+    box-shadow:
+        0 0 35px rgba(77,231,255,.8),
+        0 0 90px rgba(155,108,255,.55),
+        0 0 170px rgba(90,60,255,.25);
+    animation: orbPulse 4s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+    50% {
+        transform: scale(1.06);
+        filter: brightness(1.15);
+    }
+}
+
+.ring {
+    position: absolute;
+    border: 1px solid rgba(155,108,255,.42);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(155,108,255,.1);
+}
+
+.ring.one {
+    width: 260px;
+    height: 260px;
+    transform: rotateX(65deg) rotateZ(20deg);
+    animation: spin 10s linear infinite;
+}
+
+.ring.two {
+    width: 340px;
+    height: 340px;
+    transform: rotateY(65deg) rotateZ(-25deg);
+    animation: spinReverse 14s linear infinite;
+}
+
+.ring.three {
+    width: 410px;
+    height: 180px;
+    transform: rotateZ(-35deg);
+    border-color: rgba(77,231,255,.25);
+    animation: spin 18s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotateZ(380deg) rotateX(65deg); }
+}
+
+@keyframes spinReverse {
+    to { transform: rotateZ(-385deg) rotateY(65deg); }
+}
+
+.code-float {
+    position: absolute;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(12,13,29,.72);
+    color: #c7b6ff;
+    box-shadow: var(--shadow);
+    font-family: monospace;
+    font-size: 12px;
+    animation: floatCode 5s ease-in-out infinite;
+}
+
+.code-float.a { top: 15%; left: 6%; }
+.code-float.b { right: 2%; top: 38%; animation-delay: -2s; }
+.code-float.c { left: 18%; bottom: 10%; animation-delay: -3s; }
+
+@keyframes floatCode {
+    50% { transform: translateY(-13px) rotate(2deg); }
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+}
+
+.stat {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    backdrop-filter: blur(15px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    right: -45px;
+    top: -45px;
+    background: rgba(155,108,255,.13);
+    filter: blur(25px);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .15em;
+}
+
+.stat-value {
+    margin-top: 6px;
+    font-size: 31px;
+    font-weight: 900;
+    letter-spacing: -.04em;
+}
+
+/* =========================================================
+   LIBRARY
+========================================================= */
+
+.library-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 180px 180px;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.field {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.045);
+    color: var(--text);
+}
+
+.field::placeholder {
+    color: var(--muted2);
+}
+
+select.field option {
+    background: #111225;
+}
+
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.file-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,.085);
+    background:
+        linear-gradient(145deg, rgba(24,25,52,.78), rgba(9,10,23,.78));
+    box-shadow: 0 18px 55px rgba(0,0,0,.22);
+    transition:
+        transform .25s,
+        border-color .25s,
+        box-shadow .25s;
+    animation: cardIn .4s ease both;
+}
+
+.file-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(155,108,255,.38);
+    box-shadow: 0 25px 70px rgba(65,38,150,.2);
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.file-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(155,108,255,.1);
+    border: 1px solid rgba(155,108,255,.18);
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.file-name {
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+
+.file-original {
+    margin-top: 2px;
+    color: var(--muted2);
+    font: 12px/1.5 monospace;
+    overflow-wrap: anywhere;
+}
+
+.uploader {
+    margin-top: 12px;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.uploader span {
+    background: linear-gradient(90deg,#b996ff,#62dfff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.file-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 13px;
+}
+
+.badge {
+    padding: 5px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.04);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.file-date {
+    margin-top: 14px;
+    color: var(--muted2);
+    font-size: 11px;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 19px;
+}
+
+.card-actions .btn {
+    flex: 1;
+}
+
+.empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 75px 20px;
+    border: 1px dashed rgba(155,108,255,.28);
+    border-radius: var(--radius);
+    background: rgba(155,108,255,.035);
+}
+
+.empty-icon {
+    font-size: 38px;
+    opacity: .8;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    color: var(--muted);
+}
+
+/* =========================================================
+   GUIDE
+========================================================= */
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.guide-card {
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+}
+
+.steps {
+    display: grid;
+    gap: 13px;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(155,108,255,.1);
+    border: 1px solid rgba(155,108,255,.22);
+    color: #c5adff;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.step h3 {
+    margin: 2px 0 4px;
+    font-size: 15px;
+}
+
+.step p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+}
+
+.code-example {
+    margin-top: 20px;
+    padding: 18px;
+    overflow: auto;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: #070811;
+    color: #c7f8ff;
+    font: 13px/1.7 "SFMono-Regular",Consolas,monospace;
+    white-space: pre;
+}
+
+.explanation {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   TEAM
+========================================================= */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 10px;
+}
+
+.team-member {
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.07);
+    background: rgba(255,255,255,.03);
+    border-radius: 13px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    padding: 55px 0 35px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    background: rgba(4,4,10,.5);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-title {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.footer-sub {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.footer-credit {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+.footer-bottom {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+    color: var(--muted2);
+    font-size: 11px;
+}
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.72);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.modal-backdrop.open {
+    display: flex;
+    animation: fadeIn .2s ease;
+}
+
+.modal {
+    width: min(720px,100%);
+    max-height: min(850px,92vh);
+    overflow: auto;
+    border: 1px solid rgba(155,108,255,.3);
+    border-radius: 25px;
+    background:
+        linear-gradient(145deg, rgba(25,25,54,.96), rgba(8,9,20,.98));
+    box-shadow:
+        0 30px 120px rgba(0,0,0,.65),
+        0 0 60px rgba(104,65,255,.12);
+    animation: modalIn .28s ease;
+}
+
+.modal.small {
+    width: min(470px,100%);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header {
+    padding: 24px 25px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.modal-header p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.modal-body {
+    padding: 10px 25px 25px;
+}
+
+.modal-footer {
+    padding: 15px 25px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.close-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.04);
+}
+
+.upload-zone {
+    position: relative;
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 25px;
+    border: 1px dashed rgba(155,108,255,.42);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at center, rgba(155,108,255,.1), transparent 60%),
+        rgba(255,255,255,.02);
+    transition: .2s;
+}
+
+.upload-zone.dragover {
+    border-color: var(--cyan);
+    background: rgba(77,231,255,.07);
+    transform: scale(1.01);
+}
+
+.upload-icon {
+    font-size: 37px;
+    margin-bottom: 5px;
+}
+
+.upload-zone p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.upload-zone strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-top: 16px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.form-hint {
+    color: var(--muted2);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.preview-box {
+    padding: 15px;
+    border-radius: 14px;
+    background: rgba(0,0,0,.25);
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.preview-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    font-size: 12px;
+}
+
+.preview-row:last-child {
+    border-bottom: 0;
+}
+
+.preview-row span:first-child {
+    color: var(--muted);
+}
+
+.preview-row span:last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.script-preview {
+    margin-top: 15px;
+}
+
+.script-code {
+    max-height: 360px;
+    overflow: auto;
+    padding: 18px;
+    border-radius: 14px;
+    background: #05060b;
+    border: 1px solid rgba(77,231,255,.12);
+    color: #d2fbff;
+    font: 13px/1.7 "SFMono-Regular",Consolas,monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+
+/* INTRO */
+
+.intro-backdrop {
+    z-index: 1000;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(102,61,255,.17), rgba(0,0,0,.88) 60%),
+        rgba(0,0,0,.88);
+}
+
+.intro {
+    position: relative;
+    width: min(700px,100%);
+    padding: 42px;
+    text-align: center;
+    border-radius: 28px;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(27,26,59,.82), rgba(7,8,18,.92));
+    border: 1px solid transparent;
+    box-shadow:
+        0 40px 150px rgba(0,0,0,.72),
+        0 0 80px rgba(121,75,255,.18);
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+        110deg,
+        #8b5cff,
+        #4de7ff,
+        #bd55ff,
+        #8b5cff
+    );
+    background-size: 300% 300%;
+    animation: borderFlow 5s linear infinite;
+}
+
+.intro::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: #0d0e20;
+}
+
+@keyframes borderFlow {
+    to { background-position: 300% 0; }
+}
+
+.intro-kicker {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .2em;
+}
+
+.intro h1 {
+    margin: 12px 0 18px;
+    font-size: clamp(38px,7vw,65px);
+    line-height: .95;
+    letter-spacing: -.06em;
+}
+
+.intro p {
+    color: var(--muted);
+    max-width: 570px;
+    margin: 0 auto 25px;
+}
+
+.team-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 27px;
+}
+
+.team-chip {
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.035);
+    color: #d7d4e8;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast-container {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 2000;
+    display: grid;
+    gap: 9px;
+    width: min(380px,calc(100% - 36px));
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(15,16,34,.94);
+    box-shadow: 0 18px 55px rgba(0,0,0,.45);
+    backdrop-filter: blur(15px);
+    animation: toastIn .28s ease;
+    font-size: 12px;
+}
+
+.toast.success { border-color: rgba(83,224,164,.25); }
+.toast.error { border-color: rgba(255,93,131,.3); }
+.toast.warning { border-color: rgba(255,209,102,.3); }
+
+.toast-icon {
+    font-size: 16px;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.spinner {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.2);
+    border-top-color: var(--cyan);
+    animation: spinLoader .7s linear infinite;
+}
+
+@keyframes spinLoader {
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+    .file-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .hero-actions,
+    .hero-kicker {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin-inline: auto;
+    }
+
+    .hero-art {
+        min-height: 360px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-toolbar {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: min(100% - 28px,var(--max));
+    }
+
+    .site-header {
+        height: 68px;
+    }
+
+    .nav {
+        padding: 0 14px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        top: 74px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px;
+        background: rgba(12,13,29,.96);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav > .btn-primary {
+        display: none;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 0 50px;
+    }
+
+    .hero h1 {
+        font-size: clamp(50px,15vw,75px);
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-art {
+        min-height: 280px;
+    }
+
+    .orb {
+        width: 100px;
+        height: 100px;
+    }
+
+    .ring.one {
+        width: 190px;
+        height: 190px;
+    }
+
+    .ring.two {
+        width: 250px;
+        height: 250px;
+    }
+
+    .ring.three {
+        width: 280px;
+        height: 125px;
+    }
+
+    .code-float {
+        font-size: 9px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .file-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-main {
+        flex-direction: column;
+    }
+
+    .footer-credit {
+        text-align: left;
+    }
+
+    .intro {
+        padding: 30px 20px;
+    }
+
+    .modal-backdrop {
+        padding: 10px;
+    }
+
+    .modal {
+        max-height: 95vh;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     BACKGROUND
+========================================================= -->
+
+<div class="background" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+    <canvas id="particleCanvas"></canvas>
+</div>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+
+        <a href="#home" class="brand">
+            <span class="brand-mark">&lt;/&gt;</span>
+            PROJECT FILE HUB
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#files">Public Files</a>
+            <a href="#scripts">Scripts</a>
+            <a href="#guide">Guide</a>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-primary" id="headerUpload">
+                + UPLOAD
+            </button>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="container hero" id="home">
+
+    <div>
+
+        <div class="hero-kicker">
+            <span class="live-dot"></span>
+            MIL PROJECT • GAME DEVELOPMENT
+        </div>
+
+        <h1>
+            <span class="gradient-text">UPLOAD.</span><br>
+            <span class="gradient-text">SHARE.</span><br>
+            <span class="gradient-text">BUILD.</span>
+        </h1>
+
+        <p class="hero-description">
+            A professional workspace for sharing game-development files,
+            resources, custom scripts, and project assets.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn btn-primary" id="heroUpload">
+                UPLOAD FILE
+            </button>
+
+            <button class="btn btn-secondary" id="heroScript">
+                &lt;/&gt; ADD SCRIPT
+            </button>
+        </div>
+
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+        <div class="orb-stage">
+
+            <div class="ring one"></div>
+            <div class="ring two"></div>
+            <div class="ring three"></div>
+
+            <div class="orb"></div>
+
+            <div class="code-float a">
+                const game = ready();
+            </div>
+
+            <div class="code-float b">
+                &lt;asset /&gt;
+            </div>
+
+            <div class="code-float c">
+                player.move()
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- =========================================================
+     STATISTICS
+========================================================= -->
+
+<section class="container section" aria-label="Statistics">
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-label">PUBLIC FILES</div>
+            <div class="stat-value" id="statFiles">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">SCRIPTS</div>
+            <div class="stat-value" id="statScripts">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">TOTAL SIZE</div>
+            <div class="stat-value" id="statSize">0 B</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">DOWNLOADS</div>
+            <div class="stat-value" id="statDownloads">0</div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     PUBLIC FILE LIBRARY
+========================================================= -->
+
+<section class="container section" id="files">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">PROJECT RESOURCES</div>
+
+        <h2 class="section-title">
+            PUBLIC FILE LIBRARY
+        </h2>
+
+        <p class="section-subtitle">
+            Files uploaded by members of the project.
+        </p>
+
+    </div>
+
+    <div class="library-toolbar">
+
+        <input
+            class="field"
+            id="searchInput"
+            type="search"
+            placeholder="Search public files or uploader..."
+            aria-label="Search public files">
+
+        <select class="field" id="sortSelect" aria-label="Sort files">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="name">Name A-Z</option>
+            <option value="largest">Largest</option>
+        </select>
+
+        <select class="field" id="uploaderFilter" aria-label="Filter uploader">
+            <option value="all">All Uploaders</option>
+        </select>
+
+    </div>
+
+    <div class="file-grid" id="fileGrid"></div>
+
+</section>
+
+<!-- =========================================================
+     SCRIPT HUB
+========================================================= -->
+
+<section class="container section" id="scripts">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">CODE RESOURCES</div>
+
+        <h2 class="section-title">SCRIPT HUB</h2>
+
+        <p class="section-subtitle">
+            Share text-based game-development scripts with the project.
+            Uploaded scripts are displayed safely as text.
+        </p>
+
+    </div>
+
+    <div class="guide-card">
+
+        <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
+
+            <div>
+                <h3 style="margin-bottom:5px">CUSTOM SCRIPT UPLOAD</h3>
+                <p style="margin:0;color:var(--muted);font-size:13px">
+                    Upload a .txt script and give it a project-friendly name.
+                </p>
+            </div>
+
+            <button class="btn btn-primary" id="scriptHubButton">
+                + ADD SCRIPT
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     GUIDE
+========================================================= -->
+
+<section class="container section" id="guide">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">DOCUMENTATION</div>
+
+        <h2 class="section-title">HOW TO ADD A SCRIPT</h2>
+
+        <p class="section-subtitle">
+            Share your development resources in four simple steps.
+        </p>
+
+    </div>
+
+    <div class="guide-grid">
+
+        <div class="guide-card">
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div>
+                        <h3>CREATE YOUR SCRIPT</h3>
+                        <p>Write your game-development script.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div>
+                        <h3>SELECT ADD SCRIPT</h3>
+                        <p>Choose your .txt file.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div>
+                        <h3>NAME YOUR SCRIPT</h3>
+                        <p>Example: Door Script.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div>
+                        <h3>PUBLISH</h3>
+                        <p>Review the script and publish it.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="guide-card">
+
+            <h3>EXAMPLE SCRIPT</h3>
+
+            <p style="color:var(--muted);font-size:13px">
+                Door Script
+            </p>
+
+            <pre class="code-example">extends Area3D
+
+func _ready():
+    print("Door ready")
+
+func open_door():
+    print("Door opened")</pre>
+
+            <p class="explanation">
+                This is an example of a text-based game-development script.
+                Uploaded scripts are stored as text and are never automatically
+                executed by the website.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     TEAM
+========================================================= -->
+
+<section class="container section">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">MIL PROJECT</div>
+
+        <h2 class="section-title">PROJECT TEAM</h2>
+
+        <p class="section-subtitle">
+            Project File Hub is handled by the MIL Project Game Development team.
+        </p>
+
+    </div>
+
+    <div class="team-grid" id="teamGrid"></div>
+
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div>
+                <div class="footer-title">PROJECT FILE HUB</div>
+                <div class="footer-sub">
+                    MIL Project • Game Development
+                </div>
+            </div>
+
+            <div class="footer-credit">
+                Created by Sunnel John Rebano
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            Browser storage mode • Uploaded files are stored locally in this
+            browser. A real multi-user deployment requires server-side storage.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- =========================================================
+     INTRO MODAL
+========================================================= -->
+
+<div
+    class="modal-backdrop intro-backdrop"
+    id="introModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="introTitle">
+
+    <div class="intro">
+
+        <div class="intro-kicker">
+            MIL PROJECT • GAME DEVELOPMENT
+        </div>
+
+        <h1 id="introTitle">
+            WELCOME TO<br>
+            <span class="gradient-text">PROJECT FILE HUB</span>
+        </h1>
+
+        <p>
+            This website is handled by the MIL Project Game Development team.
+        </p>
+
+        <div class="team-list" id="introTeam"></div>
+
+        <button class="btn btn-primary" id="enterProject">
+            ENTER PROJECT
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     UPLOAD MODAL
+========================================================= -->
+
+<div
+    class="modal-backdrop"
+    id="uploadModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="uploadTitle">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="uploadTitle">UPLOAD CENTER</h2>
+                <p>Publish a project resource.</p>
+            </div>
+
+            <button
+                class="close-btn"
+                data-close="uploadModal"
+                aria-label="Close upload window">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="upload-zone" id="uploadZone">
+
+                <input
+                    class="file-input"
+                    id="fileInput"
+                    type="file"
+                    aria-label="Choose file">
+
+                <div>
+                    <div class="upload-icon">↑</div>
+                    <strong>Drop your file here</strong>
+                    <p>or tap to browse your device</p>
+                    <p style="margin-top:8px">
+                        Maximum file size: 50 MB
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="uploadForm" style="display:none">
+
+                <div class="form-group">
+                    <label class="form-label" for="displayName">
+                        DISPLAY NAME
+                    </label>
+                    <input
+                        class="field"
+                        id="displayName"
+                        placeholder="Example: Door Model">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="uploaderName">
+                        WHO UPLOADED THIS FILE?
+                    </label>
+                    <input
+                        class="field"
+                        id="uploaderName"
+                        placeholder="Enter your name"
+                        autocomplete="name">
+                    <div class="form-hint">
+                        Your entered name will appear publicly as the uploader.
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <div class="preview-box" id="filePreview"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer" id="uploadFooter">
+
+            <button
+                class="btn btn-secondary"
+                data-close="uploadModal">
+                CANCEL
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     SCRIPT MODAL
+========================================================= -->
+
+<div
+    class="modal-backdrop"
+    id="scriptModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="scriptTitle">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="scriptTitle">CUSTOM SCRIPT UPLOAD</h2>
+                <p>Only .txt files are accepted.</p>
+            </div>
+
+            <button
+                class="close-btn"
+                data-close="scriptModal"
+                aria-label="Close script window">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="upload-zone" id="scriptZone">
+
+                <input
+                    class="file-input"
+                    id="scriptFileInput"
+                    type="file"
+                    accept=".txt,text/plain"
+                    aria-label="Choose TXT script">
+
+                <div>
+                    <div class="upload-icon">&lt;/&gt;</div>
+                    <strong>Choose your .txt script</strong>
+                    <p>Drag and drop or tap to browse</p>
+                </div>
+
+            </div>
+
+            <div id="scriptForm" style="display:none">
+
+                <div class="form-group">
+                    <label class="form-label" for="scriptName">
+                        WHAT IS THE NAME OF YOUR SCRIPT?
+                    </label>
+                    <input
+                        class="field"
+                        id="scriptName"
+                        placeholder="Example: Door Script">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="scriptUploader">
+                        WHO UPLOADED THIS SCRIPT?
+                    </label>
+                    <input
+                        class="field"
+                        id="scriptUploader"
+                        placeholder="Enter your name"
+                        autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <div class="preview-box" id="scriptFilePreview"></div>
+                </div>
+
+                <div class="script-preview">
+
+                    <div class="form-label">
+                        SCRIPT PREVIEW
+                    </div>
+
+                    <pre class="script-code" id="scriptUploadPreview"></pre>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer" id="scriptFooter">
+
+            <button
+                class="btn btn-secondary"
+                data-close="scriptModal">
+                CANCEL
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     DETAILS MODAL
+========================================================= -->
+
+<div
+    class="modal-backdrop"
+    id="detailsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailsTitle">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="detailsTitle">FILE DETAILS</h2>
+                <p id="detailsSubtitle"></p>
+            </div>
+
+            <button
+                class="close-btn"
+                data-close="detailsModal"
+                aria-label="Close details">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body" id="detailsBody"></div>
+
+        <div class="modal-footer">
+
+            <button
+                class="btn btn-secondary"
+                data-close="detailsModal">
+                CLOSE
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     TOASTS
+========================================================= -->
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const MAX_FILE_SIZE = 50 * 1024 * 1024;
+
+const DB_NAME = "ProjectFileHubDB";
+const DB_VERSION = 1;
+const STORE_NAME = "files";
+
+const TEAM = [
+    "Sunnel John Rebano",
+    "Rhea Kim",
+    "Kimberly",
+    "Charles Tiong",
+    "Reyden Osia",
+    "Mc Lawrence Conzaga",
+    "Kimmy Clavo",
+    "Dianne Gadia",
+    "Carl Caabay",
+    "Mark Camaso"
+];
+
+const ALLOWED_EXTENSIONS = new Set([
+    "txt",
+    "json",
+    "gd",
+    "js",
+    "css",
+    "html",
+    "glb",
+    "gltf",
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "wav",
+    "mp3",
+    "zip"
+]);
+
+/*
+    SECURITY / ARCHITECTURE NOTE
+
+    This standalone version uses IndexedDB.
+
+    IndexedDB is persistent browser-local storage.
+    It is NOT a public cloud database and does NOT synchronize
+    uploads between different visitors.
+
+    Future production architecture:
+
+        Browser
+           ↓
+        Netlify frontend
+           ↓
+        Authenticated API / Netlify Functions
+           ↓
+        Database for metadata
+           ↓
+        Object/file storage
+
+    The application logic is intentionally organized around
+    uploadFile(), getFiles(), deleteFile(), incrementDownload()
+    and searchFiles() so that the storage implementation can
+    later be replaced by a real backend.
+*/
+
+/* =========================================================
+   GLOBAL STATE
+========================================================= */
+
+let db = null;
+let files = [];
+
+let pendingFile = null;
+let pendingScript = null;
+
+const $ = selector => document.querySelector(selector);
+
+/* =========================================================
+   DOM REFERENCES
+========================================================= */
+
+const fileGrid = $("#fileGrid");
+const searchInput = $("#searchInput");
+const sortSelect = $("#sortSelect");
+const uploaderFilter = $("#uploaderFilter");
+
+const statFiles = $("#statFiles");
+const statScripts = $("#statScripts");
+const statSize = $("#statSize");
+const statDownloads = $("#statDownloads");
+
+const uploadModal = $("#uploadModal");
+const scriptModal = $("#scriptModal");
+
+const fileInput = $("#fileInput");
+const scriptFileInput = $("#scriptFileInput");
+
+const uploadZone = $("#uploadZone");
+const scriptZone = $("#scriptZone");
+
+const uploadForm = $("#uploadForm");
+const scriptForm = $("#scriptForm");
+
+const displayName = $("#displayName");
+const uploaderName = $("#uploaderName");
+
+const scriptName = $("#scriptName");
+const scriptUploader = $("#scriptUploader");
+
+const filePreview = $("#filePreview");
+const scriptFilePreview = $("#scriptFilePreview");
+const scriptUploadPreview = $("#scriptUploadPreview");
+
+const uploadFooter = $("#uploadFooter");
+const scriptFooter = $("#scriptFooter");
+
+const toastContainer = $("#toastContainer");
+
+/* =========================================================
+   UTILITY
+========================================================= */
+
+function generateId() {
+    if (crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+}
+
+function escapeText(value) {
+    return String(value ?? "");
+}
+
+function getExtension(filename) {
+    const parts = filename.split(".");
+    return parts.length > 1
+        ? parts.pop().toLowerCase()
+        : "";
+}
+
+function formatBytes(bytes) {
+    if (!bytes) return "0 B";
+
+    const units = ["B", "KB", "MB", "GB"];
+    const index = Math.min(
+        Math.floor(Math.log(bytes) / Math.log(1024)),
+        units.length - 1
+    );
+
+    const value = bytes / Math.pow(1024, index);
+
+    return `${value.toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
+}
+
+function formatDate(timestamp) {
+    return new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+    }).format(new Date(timestamp));
+}
+
+function formatDateShort(timestamp) {
+    return new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    }).format(new Date(timestamp));
+}
+
+function getFileIcon(file) {
+    const ext = file.extension;
+
+    if (file.script || ext === "gd" || ext === "js") return "</>";
+    if (["png","jpg","jpeg","webp"].includes(ext)) return "▧";
+    if (["mp3","wav"].includes(ext)) return "♫";
+    if (["mp4","webm","mov"].includes(ext)) return "▶";
+    if (["glb","gltf"].includes(ext)) return "◇";
+    if (ext === "zip") return "ZIP";
+    if (ext === "json") return "{}";
+    if (["html","css"].includes(ext)) return "</>";
+    return "📄";
+}
+
+function isScriptFile(file) {
+    return file.script === true;
+}
+
+/* =========================================================
+   TOASTS
+========================================================= */
+
+function showToast(message, type = "success") {
+
+    const toast = document.createElement("div");
+
+    toast.className = `toast ${type}`;
+
+    const icon = document.createElement("div");
+    icon.className = "toast-icon";
+
+    icon.textContent =
+        type === "success" ? "✓" :
+        type === "error" ? "!" :
+        "⚠";
+
+    const text = document.createElement("div");
+    text.textContent = message;
+
+    toast.append(icon, text);
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(30px)";
+
+        setTimeout(() => toast.remove(), 250);
+    }, 3200);
+}
+
+/* =========================================================
+   DATABASE / STORAGE
+========================================================= */
+
+function openDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = event => {
+
+            const database = event.target.result;
+
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+
+                const store = database.createObjectStore(
+                    STORE_NAME,
+                    { keyPath: "id" }
+                );
+
+                store.createIndex("date", "date");
+                store.createIndex("uploader", "uploader");
+                store.createIndex("extension", "extension");
+            }
+        };
+
+        request.onsuccess = () => {
+            db = request.result;
+            resolve(db);
+        };
+
+        request.onerror = () => {
+            reject(request.error);
+        };
+    });
+}
+
+async function uploadFile(fileRecord) {
+
+    if (!db) {
+        throw new Error("Database is not ready.");
+    }
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = db.transaction(
+            STORE_NAME,
+            "readwrite"
+        );
+
+        const store = transaction.objectStore(STORE_NAME);
+
+        const request = store.put(fileRecord);
+
+        request.onsuccess = () => resolve(fileRecord);
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function getFiles() {
+
+    if (!db) {
+        throw new Error("Database is not ready.");
+    }
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = db.transaction(
+            STORE_NAME,
+            "readonly"
+        );
+
+        const store = transaction.objectStore(STORE_NAME);
+
+        const request = store.getAll();
+
+        request.onsuccess = () => {
+            resolve(request.result || []);
+        };
+
+        request.onerror = () => {
+            reject(request.error);
+        };
+    });
+}
+
+async function getFileById(id) {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = db.transaction(
+            STORE_NAME,
+            "readonly"
+        );
+
+        const store = transaction.objectStore(STORE_NAME);
+
+        const request = store.get(id);
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function deleteFile(id) {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = db.transaction(
+            STORE_NAME,
+            "readwrite"
+        );
+
+        const store = transaction.objectStore(STORE_NAME);
+
+        const request = store.delete(id);
+
+        request.onsuccess = () => resolve();
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function incrementDownload(id) {
+
+    const file = await getFileById(id);
+
+    if (!file) {
+        throw new Error("File not found.");
+    }
+
+    file.downloads = Number(file.downloads || 0) + 1;
+
+    await uploadFile(file);
+
+    return file;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchFiles(query) {
+
+    const text = query.trim().toLowerCase();
+
+    return files.filter(file => {
+
+        if (!text) return true;
+
+        const searchable = [
+            file.name,
+            file.displayName,
+            file.uploader,
+            file.extension
+        ]
+            .join(" ")
+            .toLowerCase();
+
+        return searchable.includes(text);
+    });
+}
+
+/* =========================================================
+   FILTER / SORT
+========================================================= */
+
+function getVisibleFiles() {
+
+    let result = searchFiles(searchInput.value);
+
+    const uploader = uploaderFilter.value;
+
+    if (uploader !== "all") {
+        result = result.filter(
+            file => file.uploader === uploader
+        );
+    }
+
+    switch (sortSelect.value) {
+
+        case "oldest":
+            result.sort((a,b) => a.date - b.date);
+            break;
+
+        case "name":
+            result.sort((a,b) =>
+                a.displayName.localeCompare(
+                    b.displayName
+                )
+            );
+            break;
+
+        case "largest":
+            result.sort((a,b) => b.size - a.size);
+            break;
+
+        case "newest":
+        default:
+            result.sort((a,b) => b.date - a.date);
+    }
+
+    return result;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+function updateStatistics() {
+
+    const totalSize = files.reduce(
+        (sum,file) => sum + Number(file.size || 0),
+        0
+    );
+
+    const scripts = files.filter(
+        file => file.script
+    ).length;
+
+    const downloads = files.reduce(
+        (sum,file) => sum + Number(file.downloads || 0),
+        0
+    );
+
+    statFiles.textContent = files.length;
+    statScripts.textContent = scripts;
+    statSize.textContent = formatBytes(totalSize);
+    statDownloads.textContent = downloads;
+}
+
+/* =========================================================
+   UPLOADER FILTER
+========================================================= */
+
+function updateUploaderFilter() {
+
+    const current = uploaderFilter.value;
+
+    const names = [
+        ...new Set(
+            files
+                .map(file => file.uploader)
+                .filter(Boolean)
+        )
+    ].sort((a,b) => a.localeCompare(b));
+
+    uploaderFilter.innerHTML = "";
+
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = "All Uploaders";
+    uploaderFilter.appendChild(allOption);
+
+    names.forEach(name => {
+
+        const option = document.createElement("option");
+
+        option.value = name;
+        option.textContent = name;
+
+        uploaderFilter.appendChild(option);
+    });
+
+    if (names.includes(current)) {
+        uploaderFilter.value = current;
+    }
+}
+
+/* =========================================================
+   FILE CARDS
+========================================================= */
+
+function renderFiles() {
+
+    fileGrid.replaceChildren();
+
+    const visible = getVisibleFiles();
+
+    if (!visible.length) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+
+        const icon = document.createElement("div");
+        icon.className = "empty-icon";
+        icon.textContent = "◇";
+
+        const title = document.createElement("h3");
+
+        if (files.length === 0) {
+            title.textContent = "No files uploaded yet.";
+        } else {
+            title.textContent = "No matching files.";
+        }
+
+        const text = document.createElement("p");
+        text.textContent =
+            files.length === 0
+                ? "Be the first to contribute to the project."
+                : "Try a different search or uploader filter.";
+
+        const button = document.createElement("button");
+        button.className = "btn btn-primary";
+        button.textContent = "UPLOAD FILE";
+
+        button.addEventListener("click", openUploadModal);
+
+        empty.append(icon,title,text,button);
+        fileGrid.appendChild(empty);
+
+        return;
+    }
+
+    visible.forEach((file,index) => {
+
+        const card = document.createElement("article");
+        card.className = "file-card";
+        card.style.animationDelay = `${Math.min(index * 30,300)}ms`;
+
+        const icon = document.createElement("div");
+        icon.className = "file-icon";
+        icon.textContent = getFileIcon(file);
+
+        const title = document.createElement("div");
+        title.className = "file-name";
+        title.textContent = file.displayName;
+
+        const original = document.createElement("div");
+        original.className = "file-original";
+        original.textContent = file.name;
+
+        const uploader = document.createElement("div");
+        uploader.className = "uploader";
+
+        const by = document.createElement("span");
+        by.textContent = `by ${file.uploader}`;
+
+        uploader.appendChild(by);
+
+        const meta = document.createElement("div");
+        meta.className = "file-meta";
+
+        const typeBadge = document.createElement("span");
+        typeBadge.className = "badge";
+        typeBadge.textContent =
+            `${file.extension.toUpperCase() || "FILE"}`;
+
+        const sizeBadge = document.createElement("span");
+        sizeBadge.className = "badge";
+        sizeBadge.textContent = formatBytes(file.size);
+
+        const downloadBadge = document.createElement("span");
+        downloadBadge.className = "badge";
+        downloadBadge.textContent =
+            `${file.downloads || 0} downloads`;
+
+        meta.append(
+            typeBadge,
+            sizeBadge,
+            downloadBadge
+        );
+
+        const date = document.createElement("div");
+        date.className = "file-date";
+        date.textContent =
+            `Uploaded: ${formatDateShort(file.date)}`;
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        if (file.script) {
+
+            const view = document.createElement("button");
+            view.className = "btn btn-secondary btn-small";
+            view.textContent = "VIEW SCRIPT";
+
+            view.addEventListener("click", () => {
+                openScriptViewer(file.id);
+            });
+
+            actions.appendChild(view);
+        } else {
+
+            const details = document.createElement("button");
+            details.className = "btn btn-secondary btn-small";
+            details.textContent = "DETAILS";
+
+            details.addEventListener("click", () => {
+                openDetails(file.id);
+            });
+
+            actions.appendChild(details);
+        }
+
+        const download = document.createElement("button");
+        download.className = "btn btn-primary btn-small";
+        download.textContent = "DOWNLOAD";
+
+        download.addEventListener("click", () => {
+            downloadStoredFile(file.id);
+        });
+
+        const copy = document.createElement("button");
+        copy.className = "btn btn-secondary btn-small";
+        copy.textContent = "COPY LINK";
+
+        copy.addEventListener("click", () => {
+            copyFileLink(file.id);
+        });
+
+        const del = document.createElement("button");
+        del.className = "btn btn-danger btn-small";
+        del.textContent = "DELETE";
+
+        del.addEventListener("click", () => {
+            confirmDelete(file.id);
+        });
+
+        actions.append(download,copy,del);
+
+        card.append(
+            icon,
+            title,
+            original,
+            uploader,
+            meta,
+            date,
+            actions
+        );
+
+        fileGrid.appendChild(card);
+    });
+}
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+function openModal(modal) {
+
+    modal.classList.add("open");
+    document.body.classList.add("modal-open");
+
+    const focusable =
+        modal.querySelector(
+            "button,input,select,textarea"
+        );
+
+    setTimeout(() => {
+        if (focusable) focusable.focus();
+    }, 50);
+}
+
+function closeModal(modal) {
+
+    modal.classList.remove("open");
+
+    if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function closeAllModals() {
+
+    document
+        .querySelectorAll(".modal-backdrop.open")
+        .forEach(modal => modal.classList.remove("open"));
+
+    document.body.classList.remove("modal-open");
+}
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+function setupTeam() {
+
+    const introTeam = $("#introTeam");
+    const teamGrid = $("#teamGrid");
+
+    TEAM.forEach(name => {
+
+        const chip = document.createElement("span");
+        chip.className = "team-chip";
+        chip.textContent = name;
+
+        introTeam.appendChild(chip);
+
+        const member = document.createElement("div");
+        member.className = "team-member";
+        member.textContent = name;
+
+        teamGrid.appendChild(member);
+    });
+}
+
+function setupIntro() {
+
+    const intro = $("#introModal");
+    const entered = sessionStorage.getItem(
+        "projectFileHubIntro"
+    );
+
+    if (entered === "yes") {
+        intro.classList.remove("open");
+        return;
+    }
+
+    openModal(intro);
+
+    $("#enterProject").addEventListener("click", () => {
+
+        sessionStorage.setItem(
+            "projectFileHubIntro",
+            "yes"
+        );
+
+        closeModal(intro);
+    });
+}
+
+/* =========================================================
+   UPLOAD SYSTEM
+========================================================= */
+
+function resetUploadModal() {
+
+    pendingFile = null;
+
+    fileInput.value = "";
+
+    displayName.value = "";
+    uploaderName.value = "";
+
+    uploadForm.style.display = "none";
+
+    filePreview.replaceChildren();
+
+    uploadFooter.innerHTML = `
+        <button class="btn btn-secondary" data-close="uploadModal">
+            CANCEL
+        </button>
+    `;
+
+    attachCloseButtons(uploadFooter);
+}
+
+function openUploadModal() {
+
+    resetUploadModal();
+    openModal(uploadModal);
+}
+
+function handleSelectedFile(file) {
+
+    if (!file) {
+        showToast("Please select a file.", "warning");
+        return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+        showToast(
+            "File is too large. Maximum allowed size is 50 MB.",
+            "error"
+        );
+        return;
+    }
+
+    const extension = getExtension(file.name);
+
+    if (!ALLOWED_EXTENSIONS.has(extension)) {
+        showToast(
+            `File type .${extension || "unknown"} is not supported.`,
+            "error"
+        );
+        return;
+    }
+
+    pendingFile = file;
+
+    displayName.value =
+        file.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/[_-]+/g, " ")
+            .trim();
+
+    renderUploadPreview();
+
+    uploadForm.style.display = "block";
+
+    uploadFooter.innerHTML = `
+        <button class="btn btn-secondary" id="uploadBack">
+            BACK
+        </button>
+
+        <button class="btn btn-primary" id="publishFile">
+            PUBLISH
+        </button>
+    `;
+
+    $("#uploadBack").addEventListener(
+        "click",
+        resetUploadModal
+    );
+
+    $("#publishFile").addEventListener(
+        "click",
+        publishNormalFile
+    );
+}
+
+function renderUploadPreview() {
+
+    if (!pendingFile) return;
+
+    filePreview.replaceChildren();
+
+    const rows = [
+        ["File", pendingFile.name],
+        ["Type", pendingFile.type || "Unknown"],
+        ["Extension", getExtension(pendingFile.name).toUpperCase()],
+        ["Size", formatBytes(pendingFile.size)]
+    ];
+
+    rows.forEach(([label,value]) => {
+
+        const row = document.createElement("div");
+        row.className = "preview-row";
+
+        const left = document.createElement("span");
+        left.textContent = label;
+
+        const right = document.createElement("span");
+        right.textContent = value;
+
+        row.append(left,right);
+        filePreview.appendChild(row);
+    });
+}
+
+async function publishNormalFile() {
+
+    if (!pendingFile) {
+        showToast("Please select a file.", "warning");
+        return;
+    }
+
+    const uploader = uploaderName.value.trim();
+
+    if (!uploader) {
+        showToast("Please enter your name.", "warning");
+        uploaderName.focus();
+        return;
+    }
+
+    const name = displayName.value.trim();
+
+    if (!name) {
+        showToast("Display name is required.", "warning");
+        displayName.focus();
+        return;
+    }
+
+    const button = $("#publishFile");
+
+    button.disabled = true;
+
+    button.innerHTML = `
+        <span class="loading">
+            <span class="spinner"></span>
+            Saving...
+        </span>
+    `;
+
+    try {
+
+        const arrayBuffer =
+            await pendingFile.arrayBuffer();
+
+        const record = {
+            id: generateId(),
+            name: pendingFile.name,
+            displayName: name,
+            uploader,
+            extension: getExtension(pendingFile.name),
+            type: pendingFile.type || "application/octet-stream",
+            size: pendingFile.size,
+            date: Date.now(),
+            downloads: 0,
+            script: false,
+            data: arrayBuffer
+        };
+
+        await uploadFile(record);
+
+        await refreshFiles();
+
+        closeModal(uploadModal);
+
+        showToast(
+            "File uploaded successfully.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Unable to save the file.",
+            "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "PUBLISH";
+    }
+}
+
+/* =========================================================
+   SCRIPT SYSTEM
+========================================================= */
+
+function resetScriptModal() {
+
+    pendingScript = null;
+
+    scriptFileInput.value = "";
+
+    scriptName.value = "";
+    scriptUploader.value = "";
+
+    scriptForm.style.display = "none";
+
+    scriptFilePreview.replaceChildren();
+    scriptUploadPreview.textContent = "";
+
+    scriptFooter.innerHTML = `
+        <button class="btn btn-secondary" data-close="scriptModal">
+            CANCEL
+        </button>
+    `;
+
+    attachCloseButtons(scriptFooter);
+}
+
+function openScriptModal() {
+
+    resetScriptModal();
+    openModal(scriptModal);
+}
+
+async function handleScriptFile(file) {
+
+    if (!file) {
+        showToast("Please select a script.", "warning");
+        return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+        showToast(
+            "File is too large. Maximum allowed size is 50 MB.",
+            "error"
+        );
+        return;
+    }
+
+    const extension = getExtension(file.name);
+
+    if (extension !== "txt") {
+        showToast(
+            "Custom scripts must be .txt files.",
+            "error"
+        );
+        return;
+    }
+
+    pendingScript = file;
+
+    scriptName.value =
+        file.name
+            .replace(/\.txt$/i, "")
+            .replace(/[_-]+/g, " ")
+            .trim();
+
+    try {
+
+        scriptUploadPreview.textContent =
+            await file.text();
+
+        scriptForm.style.display = "block";
+
+        renderScriptPreviewInfo();
+
+        scriptFooter.innerHTML = `
+            <button class="btn btn-secondary" id="scriptBack">
+                BACK
+            </button>
+
+            <button class="btn btn-primary" id="publishScript">
+                PUBLISH
+            </button>
+        `;
+
+        $("#scriptBack").addEventListener(
+            "click",
+            resetScriptModal
+        );
+
+        $("#publishScript").addEventListener(
+            "click",
+            publishScript
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Unable to read the script.",
+            "error"
+        );
+    }
+}
+
+function renderScriptPreviewInfo() {
+
+    scriptFilePreview.replaceChildren();
+
+    if (!pendingScript) return;
+
+    const rows = [
+        ["File", pendingScript.name],
+        ["Type", "TXT"],
+        ["Size", formatBytes(pendingScript.size)]
+    ];
+
+    rows.forEach(([label,value]) => {
+
+        const row = document.createElement("div");
+        row.className = "preview-row";
+
+        const left = document.createElement("span");
+        left.textContent = label;
+
+        const right = document.createElement("span");
+        right.textContent = value;
+
+        row.append(left,right);
+        scriptFilePreview.appendChild(row);
+    });
+}
+
+async function publishScript() {
+
+    if (!pendingScript) {
+        showToast("Please select a script.", "warning");
+        return;
+    }
+
+    const uploader = scriptUploader.value.trim();
+
+    if (!uploader) {
+        showToast("Please enter your name.", "warning");
+        scriptUploader.focus();
+        return;
+    }
+
+    const name = scriptName.value.trim();
+
+    if (!name) {
+        showToast("Script name is required.", "warning");
+        scriptName.focus();
+        return;
+    }
+
+    const button = $("#publishScript");
+
+    button.disabled = true;
+
+    button.innerHTML = `
+        <span class="loading">
+            <span class="spinner"></span>
+            Saving...
+        </span>
+    `;
+
+    try {
+
+        const content =
+            await pendingScript.text();
+
+        const record = {
+            id: generateId(),
+            name: pendingScript.name,
+            displayName: name,
+            uploader,
+            extension: "txt",
+            type: "text/plain",
+            size: pendingScript.size,
+            date: Date.now(),
+            downloads: 0,
+            script: true,
+            data: content
+        };
+
+        await uploadFile(record);
+
+        await refreshFiles();
+
+        closeModal(scriptModal);
+
+        showToast(
+            "Script published successfully.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Unable to save the script.",
+            "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "PUBLISH";
+    }
+}
+
+/* =========================================================
+   DOWNLOAD
+========================================================= */
+
+async function downloadStoredFile(id) {
+
+    try {
+
+        const file = await getFileById(id);
+
+        if (!file) {
+            showToast("File not found.", "error");
+            return;
+        }
+
+        let blob;
+
+        if (file.script) {
+
+            blob = new Blob(
+                [file.data || ""],
+                { type: "text/plain" }
+            );
+
+        } else {
+
+            blob = new Blob(
+                [file.data],
+                {
+                    type:
+                        file.type ||
+                        "application/octet-stream"
+                }
+            );
+        }
+
+        const url = URL.createObjectURL(blob);
+
+        const anchor = document.createElement("a");
+
+        anchor.href = url;
+        anchor.download = file.name;
+
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+
+        setTimeout(
+            () => URL.revokeObjectURL(url),
+            1500
+        );
+
+        await incrementDownload(id);
+
+        await refreshFiles();
+
+        showToast(
+            "Download started.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Unable to download this file.",
+            "error"
+        );
+    }
+}
+
+/* =========================================================
+   COPY LINK
+========================================================= */
+
+async function copyFileLink(id) {
+
+    const link =
+        `${location.origin}${location.pathname}#file=${encodeURIComponent(id)}`;
+
+    try {
+
+        if (navigator.clipboard &&
+            navigator.clipboard.writeText) {
+
+            await navigator.clipboard.writeText(link);
+
+        } else {
+
+            const textarea =
+                document.createElement("textarea");
+
+            textarea.value = link;
+
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            document.execCommand("copy");
+
+            textarea.remove();
+        }
+
+        showToast("Link copied.", "success");
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Unable to copy the link.",
+            "error"
+        );
+    }
+}
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+async function confirmDelete(id) {
+
+    const file = await getFileById(id);
+
+    if (!file) return;
+
+    const confirmed = window.confirm(
+        `Are you sure you want to delete:\n\n"${file.displayName}"?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        await deleteFile(id);
+
+        await refreshFiles();
+
+        showToast(
+            "File deleted.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Unable to delete the file.",
+            "error"
+        );
+    }
+}
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+async function openDetails(id) {
+
+    const file = await getFileById(id);
+
+    if (!file) return;
+
+    const body = $("#detailsBody");
+    const subtitle = $("#detailsSubtitle");
+
+    subtitle.textContent =
+        `${file.extension.toUpperCase()} resource`;
+
+    body.replaceChildren();
+
+    const box = document.createElement("div");
+    box.className = "preview-box";
+
+    const rows = [
+        ["Display Name", file.displayName],
+        ["File Name", file.name],
+        ["Uploader", `by ${file.uploader}`],
+        ["Type", file.type || "Unknown"],
+        ["Extension", file.extension.toUpperCase()],
+        ["Size", formatBytes(file.size)],
+        ["Uploaded", formatDate(file.date)],
+        ["Downloads", String(file.downloads || 0)]
+    ];
+
+    rows.forEach(([label,value]) => {
+
+        const row = document.createElement("div");
+        row.className = "preview-row";
+
+        const left = document.createElement("span");
+        left.textContent = label;
+
+        const right = document.createElement("span");
+        right.textContent = value;
+
+        row.append(left,right);
+        box.appendChild(row);
+    });
+
+    body.appendChild(box);
+
+    openModal($("#detailsModal"));
+}
+
+/* =========================================================
+   SCRIPT VIEWER
+========================================================= */
+
+async function openScriptViewer(id) {
+
+    const file = await getFileById(id);
+
+    if (!file || !file.script) return;
+
+    const body = $("#detailsBody");
+    const subtitle = $("#detailsSubtitle");
+
+    subtitle.textContent =
+        `Script • by ${file.uploader}`;
+
+    body.replaceChildren();
+
+    const box = document.createElement("div");
+    box.className = "preview-box";
+
+    const rows = [
+        ["Script Name", file.displayName],
+        ["File", file.name],
+        ["Uploader", `by ${file.uploader}`],
+        ["Type", "TXT"],
+        ["Size", formatBytes(file.size)],
+        ["Uploaded", formatDate(file.date)],
+        ["Downloads", String(file.downloads || 0)]
+    ];
+
+    rows.forEach(([label,value]) => {
+
+        const row = document.createElement("div");
+        row.className = "preview-row";
+
+        const left = document.createElement("span");
+        left.textContent = label;
+
+        const right = document.createElement("span");
+        right.textContent = value;
+
+        row.append(left,right);
+        box.appendChild(row);
+    });
+
+    const previewTitle =
+        document.createElement("div");
+
+    previewTitle.className = "form-label";
+    previewTitle.style.marginTop = "18px";
+    previewTitle.textContent = "SCRIPT PREVIEW";
+
+    const code =
+        document.createElement("pre");
+
+    code.className = "script-code";
+
+    /*
+        IMPORTANT SECURITY RULE:
+        Never use innerHTML for uploaded script content.
+        textContent makes uploaded code inert.
+    */
+    code.textContent = file.data || "";
+
+    const actions =
+        document.createElement("div");
+
+    actions.style.cssText =
+        "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";
+
+    const download =
+        document.createElement("button");
+
+    download.className = "btn btn-primary";
+    download.textContent = "DOWNLOAD";
+
+    download.addEventListener(
+        "click",
+        () => downloadStoredFile(file.id)
+    );
+
+    actions.appendChild(download);
+
+    body.append(
+        box,
+        previewTitle,
+        code,
+        actions
+    );
+
+    openModal($("#detailsModal"));
+}
+
+/* =========================================================
+   REFRESH
+========================================================= */
+
+async function refreshFiles() {
+
+    files = await getFiles();
+
+    updateStatistics();
+    updateUploaderFilter();
+    renderFiles();
+
+    handleHashLink();
+}
+
+/* =========================================================
+   HASH SHARING
+========================================================= */
+
+async function handleHashLink() {
+
+    const hash = location.hash;
+
+    if (!hash.startsWith("#file=")) {
+        return;
+    }
+
+    const id =
+        decodeURIComponent(
+            hash.slice("#file=".length)
+        );
+
+    if (!id) return;
+
+    const file = await getFileById(id);
+
+    if (!file) {
+        return;
+    }
+
+    /*
+        The hash identifies a resource within this browser's
+        local database. It is not a public cloud link when
+        IndexedDB mode is being used.
+    */
+
+    if (file.script) {
+        await openScriptViewer(id);
+    } else {
+        await openDetails(id);
+    }
+}
+
+/* =========================================================
+   DRAG AND DROP
+========================================================= */
+
+function setupDropZone(zone, handler) {
+
+    ["dragenter","dragover"].forEach(eventName => {
+
+        zone.addEventListener(
+            eventName,
+            event => {
+                event.preventDefault();
+                zone.classList.add("dragover");
+            }
+        );
+    });
+
+    ["dragleave","drop"].forEach(eventName => {
+
+        zone.addEventListener(
+            eventName,
+            event => {
+                event.preventDefault();
+                zone.classList.remove("dragover");
+            }
+        );
+    });
+
+    zone.addEventListener("drop", event => {
+
+        const file =
+            event.dataTransfer.files[0];
+
+        if (file) handler(file);
+    });
+}
+
+/* =========================================================
+   CLOSE BUTTONS
+========================================================= */
+
+function attachCloseButtons(root = document) {
+
+    root
+        .querySelectorAll("[data-close]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                const modal =
+                    document.getElementById(
+                        button.dataset.close
+                    );
+
+                if (modal) {
+                    closeModal(modal);
+                }
+            };
+        });
+}
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+function setupMobileMenu() {
+
+    const menuButton = $("#menuButton");
+    const navLinks = $("#navLinks");
+
+    menuButton.addEventListener("click", () => {
+
+        const open =
+            navLinks.classList.toggle("open");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        });
+    });
+}
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+function setupParticles() {
+
+    const canvas = $("#particleCanvas");
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    const reduced =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+    if (reduced) return;
+
+    let width = 0;
+    let height = 0;
+
+    const particles = [];
+
+    const count =
+        window.innerWidth < 700 ? 42 : 75;
+
+    function resize() {
+
+        const dpr =
+            Math.min(window.devicePixelRatio || 1,2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        context.setTransform(
+            dpr,0,0,dpr,0,0
+        );
+    }
+
+    function createParticles() {
+
+        particles.length = 0;
+
+        for (let i = 0; i < count; i++) {
+
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.5 + .4,
+                vx: (Math.random() - .5) * .18,
+                vy: (Math.random() - .5) * .18,
+                alpha: Math.random() * .5 + .15
+            });
+        }
+    }
+
+    function animate() {
+
+        context.clearRect(
+            0,
+            0,
+            width,
+            height
+        );
+
+        particles.forEach(p => {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            if (p.y < -10) p.y = height + 10;
+            if (p.y > height + 10) p.y = -10;
+
+            context.beginPath();
+
+            context.arc(
+                p.x,
+                p.y,
+                p.r,
+                0,
+                Math.PI * 2
+            );
+
+            context.fillStyle =
+                `rgba(126,194,255,${p.alpha})`;
+
+            context.fill();
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    resize();
+    createParticles();
+    animate();
+
+    window.addEventListener(
+        "resize",
+        () => {
+            resize();
+            createParticles();
+        },
+        { passive: true }
+    );
+}
+
+/* =========================================================
+   EVENT LISTENERS
+========================================================= */
+
+function setupEvents() {
+
+    $("#headerUpload")
+        .addEventListener("click", openUploadModal);
+
+    $("#heroUpload")
+        .addEventListener("click", openUploadModal);
+
+    $("#heroScript")
+        .addEventListener("click", openScriptModal);
+
+    $("#scriptHubButton")
+        .addEventListener("click", openScriptModal);
+
+    fileInput.addEventListener(
+        "change",
+        event => {
+            handleSelectedFile(
+                event.target.files[0]
+            );
+        }
+    );
+
+    scriptFileInput.addEventListener(
+        "change",
+        event => {
+            handleScriptFile(
+                event.target.files[0]
+            );
+        }
+    );
+
+    setupDropZone(
+        uploadZone,
+        handleSelectedFile
+    );
+
+    setupDropZone(
+        scriptZone,
+        handleScriptFile
+    );
+
+    searchInput.addEventListener(
+        "input",
+        renderFiles
+    );
+
+    sortSelect.addEventListener(
+        "change",
+        renderFiles
+    );
+
+    uploaderFilter.addEventListener(
+        "change",
+        renderFiles
+    );
+
+    document.addEventListener(
+        "keydown",
+        event => {
+
+            if (event.key === "Escape") {
+                closeAllModals();
+            }
+        }
+    );
+
+    document
+        .querySelectorAll(".modal-backdrop")
+        .forEach(backdrop => {
+
+            backdrop.addEventListener(
+                "mousedown",
+                event => {
+
+                    if (
+                        event.target === backdrop &&
+                        backdrop.id !== "introModal"
+                    ) {
+                        closeModal(backdrop);
+                    }
+                }
+            );
+        });
+
+    attachCloseButtons();
+}
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+async function initialize() {
+
+    setupTeam();
+    setupEvents();
+    setupMobileMenu();
+    setupParticles();
+
+    try {
+
+        await openDatabase();
+        await refreshFiles();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Browser storage is unavailable.",
+            "error"
+        );
+    }
+
+    setupIntro();
+}
+
+/* =========================================================
+   START
+========================================================= */
+
+initialize();
+
+</script>
+
+</body>
+</html>
